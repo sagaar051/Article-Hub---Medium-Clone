@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>MediumLite - Blog Platform</title>
+
+    <style>
+        body {
+            margin: 0; padding: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: #fafafa;
+        }
+
+        .navbar 
+		{
+            background: #fff;
+            padding: 15px 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex; justify-content: space-between;
+            align-items: center; position: sticky; top: 0; z-index: 100;
+        }
+        .container 
+		{ 
+			display: flex; 
+			justify-content: center; 
+			padding: 30px; 
+			gap: 30px; 
+		}
+        .left 
+		{ 
+			width: 65%; 
+		}
+        .right 
+		{ 
+			width: 28%; 
+		}
+
+        /* Create Article Box */
+        .create-box 
+		{
+            background: #fff; padding: 20px;
+            border-radius: 10px; margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .create-box input, .create-box textarea, .create-box select 
+		{
+            width: 100%; padding: 12px;
+            margin-top: 10px; border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        .create-box button {
+            margin-top: 15px; padding: 12px 18px;
+            background: #0077ff; color: #fff;
+            border: none; border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Article List */
+        .article {
+            background: #fff; padding: 20px;
+            border-radius: 10px; margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Comment Box */
+        .comments {
+            margin-top: 15px; background: #f3f3f3;
+            padding: 12px; border-radius: 6px;
+        }
+
+        /* Right Side */
+        .follow-box, .feed-box {
+            background: #fff; padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .follow-user {
+            display: flex; justify-content: space-between;
+            padding: 10px 0; border-bottom: 1px solid #eee;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>MediumLite</h2>
+    <button>My Profile</button>
+</div>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+
+        <!-- CREATE ARTICLE -->
+        <div class="create-box">
+            <h3>Create Article</h3>
+
+            <form action="/articles/create" method="post">
+
+                <input type="text" name="title" placeholder="Article Title" required>
+
+                <textarea rows="5" name="content" placeholder="Write your article..." required></textarea>
+
+                <!-- NEW VISIBILITY DROPDOWN -->
+                <select name="visibility" required>
+                    <option value="">Select visibility</option>
+                    <option value="PUBLIC">Public (visible to everyone)</option>
+                    <option value="PRIVATE">Private (visible only to you)</option>
+                </select>
+
+                <button type="submit">Publish</button>
+            </form>
+        </div>
+
+        <!-- NO ARTICLES -->
+        <div th:if="${#lists.isEmpty(articles)}">
+            <p>No articles published yet.</p>
+        </div>
+
+        <!-- SHOW ARTICLES -->
+		<div th:each="article : ${articles}" class="article">
+
+		    <h3 th:text="${article.title}">Article Title</h3>
+
+		    <small>
+		        Author:
+		        <span th:text="${article.author.username}">Author Name</span>
+		        •
+		        <span th:text="'Visibility: ' + ${article.visibility}"></span>
+		    </small>
+
+		    <p th:text="${article.content}">Article content...</p>
+
+		    <!-- ✅ DELETE BUTTON (ONLY FOR OWNER) -->
+		    <div th:if="${article.author.id == session.loggedUser.id}">
+				<form th:action="@{/articles/delete}" method="post">
+				    <input type="hidden" name="id" th:value="${article.id}" />
+				    <button type="submit">Delete</button>
+				</form>
+		        </form>
+		    </div>
+
+		    <!-- COMMENTS -->
+		    <div class="comments">
+		        <strong>Comments</strong>
+		        <div>No comments yet.</div>
+		        <input type="text" placeholder="Write a comment...">
+		    </div>
+
+		</div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+
+        <!-- FOLLOW PEOPLE -->
+        <div class="follow-box">
+            <h3>People to Follow</h3>
+
+            <div class="follow-user">
+                <span>Virat</span>
+                <button>Follow</button>
+            </div>
+
+            <div class="follow-user">
+                <span>James Gosling</span>
+                <button>Follow</button>
+            </div>
+
+            <div class="follow-user">
+                <span>Rohit</span>
+                <button>Follow</button>
+            </div>
+        </div>
+
+        <!-- FEED -->
+        <div class="feed-box">
+            <h3>Your Feed</h3>
+
+            <div class="feed-item">James Gosling published a new article.</div>
+            <div class="feed-item">You followed Virat.</div>
+            <div class="feed-item">Rohit posted a new article.</div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
