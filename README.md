@@ -241,9 +241,11 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## 👨‍💻 Author
 
-[Your Name]
-- GitHub: [@yourusername](https://github.com/yourusername)
-- Email: your.email@example.com
+**Sagar Gouda**  
+Java Full Stack Developer  
+📧 Email: sagargy555@gmail.com 
+📞 Phone: +91 7873164324
+🔗 [LinkedIn](https://www.linkedin.com/in/sagar051/)
 
 ## 🙏 Acknowledgments
 
